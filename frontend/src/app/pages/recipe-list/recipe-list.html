@@ -1,0 +1,53 @@
+<div class="container">
+
+  <h1>Receitas</h1>
+
+  <a routerLink="/nova">
+    Nova Receita
+  </a>
+
+  <br><br>
+
+  <input
+    type="text"
+    [(ngModel)]="busca"
+    (input)="filtrar()"
+    placeholder="Buscar receita..."
+  >
+
+  <br><br>
+
+  <div *ngIf="receitasFiltradas.length === 0">
+    Nenhuma receita cadastrada
+  </div>
+
+  <div class="cards">
+
+    <div
+      class="card"
+      *ngFor="let receita of receitasFiltradas"
+    >
+
+      <h2>{{ receita.nome }}</h2>
+
+      <p>
+        Categoria:
+        {{ receita.categoria }}
+      </p>
+
+      <p>
+        Tempo:
+        {{ receita.tempoPreparo }} min
+      </p>
+
+      <a
+        [routerLink]="['/receita', receita.id]"
+      >
+        Ver detalhes
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

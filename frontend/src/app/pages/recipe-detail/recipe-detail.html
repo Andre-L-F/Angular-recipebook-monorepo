@@ -1,0 +1,57 @@
+<div
+  class="container"
+  *ngIf="receita"
+>
+
+  <h1>
+    {{ receita.nome }}
+  </h1>
+
+  <p>
+    <strong>Categoria:</strong>
+    {{ receita.categoria }}
+  </p>
+
+  <p>
+    <strong>Tempo:</strong>
+    {{ receita.tempoPreparo }} min
+  </p>
+
+  <p>
+    <strong>Porções:</strong>
+    {{ receita.porcoes }}
+  </p>
+
+  <h2>Ingredientes</h2>
+
+  <ul>
+
+    <li
+      *ngFor="
+        let ingrediente of receita.ingredientes
+      "
+    >
+      {{ ingrediente }}
+    </li>
+
+  </ul>
+
+  <h2>Modo de preparo</h2>
+
+  <p style="white-space: pre-line;">
+
+    {{ receita.modoPreparo }}
+
+  </p>
+
+  <br>
+
+  <button routerLink="/">
+    Voltar
+  </button>
+
+  <button (click)="excluir()">
+    Excluir
+  </button>
+
+</div>

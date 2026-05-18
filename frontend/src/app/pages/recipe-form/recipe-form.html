@@ -1,0 +1,100 @@
+<div class="container">
+
+  <h1>Nova Receita</h1>
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="salvar()"
+  >
+
+    <div>
+
+      <label>Nome</label>
+
+      <input
+        type="text"
+        formControlName="nome"
+      >
+
+    </div>
+
+    <div>
+
+      <label>Categoria</label>
+
+      <select formControlName="categoria">
+
+        <option value="">
+          Selecione
+        </option>
+
+        <option value="DOCE">
+          DOCE
+        </option>
+
+        <option value="SALGADO">
+          SALGADO
+        </option>
+
+        <option value="BEBIDA">
+          BEBIDA
+        </option>
+
+        <option value="SOBREMESA">
+          SOBREMESA
+        </option>
+
+      </select>
+
+    </div>
+
+    <div>
+
+      <label>Tempo de preparo</label>
+
+      <input
+        type="number"
+        formControlName="tempoPreparo"
+      >
+
+    </div>
+
+    <div>
+
+      <label>Porções</label>
+
+      <input
+        type="number"
+        formControlName="porcoes"
+      >
+
+    </div>
+
+    <div>
+
+      <label>Ingredientes</label>
+
+      <textarea
+        [(ngModel)]="ingredientesTexto"
+        [ngModelOptions]="{ standalone: true }"
+      ></textarea>
+
+    </div>
+
+    <div>
+
+      <label>Modo de preparo</label>
+
+      <textarea
+        formControlName="modoPreparo"
+      ></textarea>
+
+    </div>
+
+    <button type="submit">
+      Salvar
+    </button>
+
+  </form>
+
+</div>
